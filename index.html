@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+  <link rel="shortcut icon" type="image/png" href="img/favicon.png" />
+  <title>Dear to Fang Meii!!</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="./style/main.css" />
+</head>
+
+<body>
+
+    <audio class="song" loop>
+        <source src="./music/HPBD.MP3" type="audio/mpeg">
+        Your browser isn't invited for super fun audio time.
+    </audio>
+
+    <div class="floating-hearts" id="hearts-container"></div>
+
+    <div id="start-screen">
+        <div id="music-prompt">
+            <h2>Có một món quà nhỏ cho bạn này! 🎁</h2>
+            <p>Bạn có muốn bật nhạc để không khí thêm xôm không?</p>
+            <div class="prompt-btns">
+                <button id="btn-yes">Có chứ! Bật lên 🎵</button>
+                <button id="btn-no">Thôi, yên tĩnh nha 🤫</button>
+            </div>
+        </div>
+        <div id="countdown" style="display: none;">00:00:05</div>
+    </div>
+
+    <div class="container" style="visibility: hidden;">
+        <div class="one">
+            <h1 class="one">Hi <span id="name">Fang Meii</span></h1>
+            <p class="two" id="greetingText">I really like your name!</p>
+        </div>
+
+        <div class="three">
+            <p>It's your birthday!! :D</p>
+        </div>
+
+        <div class="four">
+            <div class="imessage">
+                <p class="from-them hbd-title">🎁 Happy Birthday, shawty 🎂</p>
+                <p class="from-them hbd-chatbox">I hope your day is filled with smiles, love, and all the little things that make you happy.</p>
+                <p class="fake-btn">Send</p>
+            </div>
+        </div>
+
+        <div class="five">
+            <p class="idea-1">Just wanted you to know… you mean more to me than you probably realize 🥺</p>
+            <p class="idea-2">Enjoy every moment of your special day 🌸</p>
+            <p class="idea-3">
+                So this is the wish and the little gift I made for you.<br>
+                <strong>special</strong>.
+            </p>
+            <p class="idea-4">Because,</p>
+            <p class="idea-5">
+                You are Special
+                <span>:)</span>
+            </p>
+            <p class="idea-6">
+                <span>S</span>
+                <span>O</span>
+            </p>
+        </div>
+
+        <div class="six">
+            <div class="polaroid-container">
+                <img src="./img/irene.jpg" alt="profile" class="profile-picture active" id="imagePath"/>
+                <img src="./img/irene.jpg" alt="profile" class="profile-picture" /> 
+            </div>
+            <img src="img/hat.svg" alt="hat" class="hat" />
+            <div class="wish">
+                <h3 class="wish-hbd">Happy Birthday!</h3>
+                <h5 id="wishText">I hope you will always stay happy and cheerful. ;)</h5>
+            </div>
+        </div>
+
+        <div class="nine">
+            <p>Okay, now come back and tell me if you liked it.</p>
+            <div class="action-btns">
+                <button id="like-btn">❤️ I Like It</button>
+                <button id="reply-btn">💌 Send Reply</button>
+                <button id="replay">🔄 Watch Again</button>
+            </div>
+            <p class="last-smile">:)</p>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.5/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script type="application/javascript" src="./script/main.js"></script>
+
+</body>
+</html>

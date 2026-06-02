@@ -1,0 +1,106 @@
+html { box-sizing: border-box; }
+body { font-family: 'Poppins', sans-serif; margin: 0; background-color: #fffafb; overflow: hidden; }
+.song { visibility: hidden; }
+
+/* --- ĐỒNG BỘ FONT & STYLE CHO BẢNG HỎI --- */
+#start-screen {
+  position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+  background: #fffafb; /* Cùng màu nền với body */
+  display: flex; justify-content: center; align-items: center; flex-direction: column; z-index: 9999;
+  transition: opacity 0.5s ease;
+  font-family: 'Poppins', sans-serif;
+}
+#music-prompt {
+  text-align: center; margin: 0 20px;
+  animation: popIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+@keyframes popIn {
+  0% { transform: scale(0.5); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+#music-prompt h2 { 
+  font-size: 2.5rem; font-weight: 600; color: #000; margin-bottom: 10px; 
+}
+#music-prompt p { 
+  font-size: 1.2rem; font-weight: 300; /* Dùng font siêu mỏng giống chữ bên trong */
+  color: #000; margin-bottom: 35px; 
+}
+.prompt-btns { display: flex; gap: 15px; justify-content: center; flex-wrap: wrap; }
+.prompt-btns button {
+  padding: 12px 25px; font-size: 1.1rem; font-family: 'Poppins', sans-serif; font-weight: 600;
+  border: none; border-radius: 50px; cursor: pointer; transition: all 0.3s ease; outline: none;
+}
+#btn-yes { background: linear-gradient(45deg, #15a1ed, #7fcef8); color: white; box-shadow: 0 8px 15px rgba(21, 161, 237, 0.3); }
+#btn-yes:hover { transform: translateY(-5px) scale(1.05); box-shadow: 0 12px 20px rgba(21, 161, 237, 0.4); }
+#btn-no { background: #e5e5ea; color: #000; }
+#btn-no:hover { background: #d1d1d6; transform: translateY(-5px) scale(1.05); }
+
+#countdown { font-size: 4.5rem; font-weight: 300; color: #15a1ed; letter-spacing: 5px; }
+
+/* --- TRÁI TIM BAY NỀN --- */
+.floating-hearts { position: absolute; top: 0; left: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 0; }
+.heart { position: absolute; bottom: -20px; font-size: 1.5rem; animation: floatUp linear infinite; opacity: 0; }
+@keyframes floatUp {
+  0% { transform: translateY(0) scale(0.8); opacity: 0; }
+  20% { opacity: 0.6; } 80% { opacity: 0.6; }
+  100% { transform: translateY(-100vh) scale(1.2); opacity: 0; }
+}
+
+/* --- CSS GỐC CỦA HIỆU ỨNG THIỆP --- */
+.container { height: 100vh; margin: 0 auto; overflow: hidden; position: relative; text-align: center; visibility: hidden; width: 100vw; z-index: 10; }
+.container > div { left: 0; position: absolute; right: 0; top: 20vh; }
+.one { font-size: 4.5rem; }
+.two { font-size: 1.2rem; font-weight: lighter; }
+.three { font-size: 3rem; }
+
+.four { display: flex; justify-content: center; position: relative; }
+.imessage { width: 90%; max-width: 500px; display: flex; flex-direction: column; align-items: flex-start; font-size: 1.2rem; position: relative; }
+.imessage p { margin: 5px 0; padding: 15px 20px; border-radius: 20px; line-height: 1.4; text-align: left; }
+.from-them { background-color: #e5e5ea; color: #000; border-bottom-left-radius: 5px; }
+.hbd-title { font-weight: bold; }
+.hbd-chatbox span { visibility: hidden; }
+.fake-btn {
+  background-color: rgb(21, 161, 237); color: #fff; padding: 8px 15px; border-radius: 20px;
+  position: absolute; bottom: -45px; right: 10px; font-size: 1rem; margin: 0; opacity: 0;
+}
+
+.five p { font-size: 2rem; left: 0; position: absolute; right: 0; margin: 0 20px;}
+.idea-3 strong { border-radius: 3px; display: inline-block; padding: 3px 5px; }
+.five .idea-5 { font-size: 4rem; }
+.idea-5 span, .idea-6 span, .wish-hbd span { display: inline-block; }
+.idea-6 span{ font-size: 15rem; }
+
+.six { position: relative; top: 10vh; z-index: 1; }
+.polaroid-container {
+  background: white; padding: 15px 15px 50px 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  display: inline-block; border-radius: 5px; position: relative;
+}
+.profile-picture { display: none; height: 350px; width: 350px; object-fit: cover; }
+.profile-picture.active { display: block; animation: fadeInOut 0.5s ease; }
+@keyframes fadeInOut { from { opacity: 0.5; transform: scale(0.98); } to { opacity: 1; transform: scale(1); } }
+.six .hat { position: absolute; top: -15%; left: 50%; transform: translateX(-50%); width: 80px; z-index: 2; }
+
+.wish-hbd { font-size: 3em; margin: 20px 0 0; text-transform: uppercase; }
+.wish h5 { font-size: 2rem; font-weight: lighter; margin: 10px 0 0; }
+
+.nine p { font-size: 2rem; font-weight: lighter; }
+.action-btns { display: flex; justify-content: center; gap: 15px; margin-top: 20px; flex-wrap: wrap; }
+.action-btns button {
+  padding: 12px 25px; border: none; border-radius: 30px; font-size: 1.2rem; cursor: pointer;
+  background: white; box-shadow: 0 5px 15px rgba(0,0,0,0.1); transition: 0.3s; font-family: 'Poppins', sans-serif; font-weight: 500;
+}
+.action-btns button:hover { background: rgb(21, 161, 237); color: white; transform: translateY(-3px); }
+#like-btn:hover { background: #ff69b4; }
+
+/* Media Queries */
+@media screen and (max-width: 500px) {
+  #music-prompt h2 { font-size: 1.8rem; }
+  .prompt-btns button { font-size: 1rem; padding: 10px 20px; }
+  .one { font-size: 3.5rem; }
+  .three { font-size: 2.5rem; }
+  .five p { font-size: 1.5rem; }
+  .idea-6 span { font-size: 10rem; }
+  .profile-picture { height: 250px; width: 250px; }
+  .wish-hbd { font-size: 2.2em; }
+  .wish h5, .nine p { font-size: 1.4rem; }
+}
